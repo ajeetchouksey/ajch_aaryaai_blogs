@@ -57,11 +57,11 @@
     {
       "slug": "microsoft-foundry-two-boundary-model",
       "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
-      "excerpt": "Foundry's architecture has a governance boundary (account) and an isolation boundary (project), and the choice to allow multiple projects is locked at resource creation time.",
+      "excerpt": "Foundry's architecture has a governance boundary (account) and an isolation boundary (project), and most teams put everyone in one project until separating them is expensive.",
       "author": "Ajeet Chouksey",
       "authorGitHub": "ajeetchouksey",
       "date": "2026-08-24",
-      "updated": null,
+      "updated": "2026-12-30",
       "tags": [
         "microsoft-foundry",
         "azure-ai-foundry",
@@ -70,7 +70,7 @@
         "resource-governance"
       ],
       "category": "AI Architecture",
-      "readingTime": 8,
+      "readingTime": 9,
       "featured": true,
       "draft": false,
       "image": "/content/blog/images/foundry_two_boundary_model.png",
