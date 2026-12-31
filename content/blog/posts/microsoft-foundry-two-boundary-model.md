@@ -1,6 +1,7 @@
 ---
 title: Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.
 date: 2026-08-24
+updated: 2026-12-30
 tags: [microsoft-foundry, azure-ai-foundry, ai-architecture, named-framework, resource-governance]
 category: AI Architecture
 ---
@@ -9,11 +10,13 @@ category: AI Architecture
 
 ---
 
+> **Correction, 30 December 2026.** This post first said `--allow-project-management` was fixed when you create the resource. It isn't: Microsoft documents it as an [option on `az cognitiveservices account update`](https://learn.microsoft.com/cli/azure/cognitiveservices/account), so you can turn it on later. The Two-Boundary Model still holds; the advice on that setting has changed.
+
 ## Introduction
 
 A rose by any other name still needs the right soil, and Microsoft's AI platform has now had three names in three years without changing what actually grows in it. If you provisioned it in 2023 you called it Azure AI Studio. In 2024 and most of 2025 you called it Azure AI Foundry. As of this year, Microsoft's own documentation calls it **Microsoft Foundry** — but the portal is still at `ai.azure.com`, your issue tracker probably still says "Azure AI Foundry," and nobody's Terraform state file got the memo. Both names are correct right now. This post uses them interchangeably and tells you why up front, so the naming churn doesn't distract from the part that actually matters: what you're building underneath it.
 
-The failure mode isn't confusion about the name. It's a resource design mistake baked in at creation time, one that most teams don't discover until the second team wants access to the platform and finds there's no clean way to give it to them. Foundry's architecture has exactly two boundaries that matter — a governance boundary and an isolation boundary — and one of the decisions that separates them is locked the moment you provision the resource. Get it wrong on day one, and you don't retrofit it. You rebuild.
+The failure mode isn't confusion about the name. It's a resource design mistake made on day one, one that most teams don't discover until the second team wants access to the platform and finds there's no clean way to give it to them. Foundry's architecture has exactly two boundaries that matter — a governance boundary and an isolation boundary — and most teams only set up the first. The setting that allows the second can be switched on later. Pulling apart teams who already share one project is the slow part.
 
 ---
 
@@ -49,13 +52,11 @@ The mistake isn't choosing Foundry over a standalone Azure OpenAI resource — M
 
 Both outcomes throw away the thing Foundry's architecture was built to give you: **one governed resource, many isolated projects**, sharing deployments and connections while keeping each team's agents, evaluations, and files in their own lane. The docs are explicit that this is the intended shape for multi-team access — and just as explicit that a single resource with a single project is the right call *only* for solo exploration, not as a default you back into by accident.
 
-Here's the part that makes this a real architecture decision and not just a preference: whether your Foundry resource can even host more than one project is set at creation time, and it cannot be changed afterward.
+Here's the part that makes this a real architecture decision and not just a preference: a Foundry resource can only hold projects if project management is enabled on it. Current versions of the Azure CLI enable it by default for `AIServices` resources, and you can turn it on later. Set it yourself anyway, so the intent is visible in your scripts and nobody has to guess.
 
 ```bash
-# Create the governance boundary — this flag is permanent.
-# Omit it and this resource can never host more than its
-# single default project. There is no "upgrade later" path
-# for this specific setting.
+# Create the governance boundary. Project management needs a
+# managed identity, so set both explicitly.
 az cognitiveservices account create \
     --name my-foundry-resource \
     --resource-group my-foundry-rg \
@@ -63,9 +64,10 @@ az cognitiveservices account create \
     --sku S0 \
     --location eastus \
     --custom-domain my-foundry-resource \
-    --allow-project-management
+    --assign-identity \
+    --allow-project-management true
 
-# Create an isolation boundary inside it — cheap, reversible,
+# Create an isolation boundary inside it — cheap to add,
 # and the thing you actually want to be creating per team.
 az cognitiveservices account project create \
     --name my-foundry-resource \
@@ -74,7 +76,18 @@ az cognitiveservices account project create \
     --location eastus
 ```
 
-Projects are cheap and disposable — create one per team, delete it when the team's done. The `--allow-project-management` flag is not. Skip it because you're "just testing," and the resource you're testing on can never grow into the multi-team platform you'll want in month three — you'll be standing up a second resource, migrating connections, and re-doing RBAC, which is exactly the retrofit tax the Two-Boundary Model was supposed to let you avoid.
+If you already have a resource with project management turned off, update it instead of replacing it:
+
+```bash
+az cognitiveservices account update \
+    --name my-foundry-resource \
+    --resource-group my-foundry-rg \
+    --allow-project-management true
+```
+
+The resource needs a managed identity for this too. A standalone Azure OpenAI resource gets the same setting through Microsoft's [upgrade to Foundry](https://learn.microsoft.com/azure/foundry/how-to/upgrade-azure-openai), which keeps the endpoint and API keys.
+
+Projects are cheap to create — one per team, and delete it when the team's done, knowing a deleted project can't be recovered. What isn't cheap is waiting. Put three teams in the default project because you're "just testing," and by month three you're sorting out whose agents, evaluations, and files are whose, and re-doing access for each of them, while people are using them. That is the retrofit tax the Two-Boundary Model lets you avoid. **The setting takes one command. Separating the teams takes a project plan.**
 
 ---
 
@@ -91,7 +104,7 @@ It's also worth noting where Foundry converges with a principle this platform ha
 - **Microsoft Foundry and Azure AI Foundry are the same platform mid-rename.** The portal is still `ai.azure.com`; docs now live under `learn.microsoft.com/azure/foundry/`. Use either name — just don't let the churn distract from the resource model underneath.
 - **The Two-Boundary Model:** the account is the governance boundary (networking, security, model deployments, control-plane RBAC); the project is the isolation boundary (agents, evaluations, files, data-plane RBAC).
 - **Connected resources — Storage, Key Vault, Azure AI Search — are governed independently.** Auditing the Foundry resource alone misses them entirely.
-- **The Azure OpenAI → Foundry migration path is real and low-risk** — endpoint, API keys, and RBAC carry over. The irreversible decision is one level deeper: `--allow-project-management`, set once, at creation.
-- **Provision for multiple projects even if you only need one today.** Projects are cheap to create and delete; a resource that can't host more than one is not.
+- **The Azure OpenAI → Foundry migration path is real and low-risk** — endpoint, API keys, and RBAC carry over. `--allow-project-management` isn't a one-way door either: you can turn it on for an existing resource.
+- **Provision for multiple projects even if you only need one today.** Adding a project is one command; separating teams who already share one is not.
 
-> A resource you can reshape costs a migration. A flag you can't reshape costs a rebuild. Know which one you're setting before you hit enter.
+> A setting you missed costs one command. A boundary you never drew costs a migration. Draw it before the second team arrives.
