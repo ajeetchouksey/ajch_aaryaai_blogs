@@ -1,5 +1,27 @@
 {
   "schema": "blog-index@1",
+  "topics": [
+    {
+      "id": "design",
+      "title": "Design an agent",
+      "intro": "Before you write the first prompt."
+    },
+    {
+      "id": "run",
+      "title": "Keep it running",
+      "intro": "When providers fail and nobody notices."
+    },
+    {
+      "id": "context",
+      "title": "Give it the right information",
+      "intro": "When the answers are vague or wrong."
+    },
+    {
+      "id": "control",
+      "title": "Keep it under control",
+      "intro": "When it does more than it should."
+    }
+  ],
   "posts": [
     {
       "slug": "the-degradation-ladder",
@@ -26,7 +48,14 @@
         "ai-architecture",
         "cca-f",
         "domain-boundary"
-      ]
+      ],
+      "topic": "run",
+      "question": "What should my agent do when the model provider goes down?",
+      "shortAnswer": "Fall through a fixed order instead of retrying: a second provider, a cached answer, reduced capability, a person, then an honest error. Each step is worse for the user than the one before, so never skip one.",
+      "next": {
+        "href": "/blog/the-boring-interface",
+        "why": "You need this in place before step one, a second provider, can work."
+      }
     },
     {
       "slug": "the-boring-interface",
@@ -52,7 +81,14 @@
         "boring-interface",
         "ai-architecture",
         "cca-f"
-      ]
+      ],
+      "topic": "run",
+      "question": "How do I avoid getting locked in to one model provider?",
+      "shortAnswer": "Name the function after what it does, such as generateCompletion, and keep vendor fields out of what goes in and comes back. Then changing provider means editing one adapter, not every place that calls it.",
+      "next": {
+        "href": "/blog/the-degradation-ladder",
+        "why": "With one adapter in place, a second provider becomes your first fallback."
+      }
     },
     {
       "slug": "microsoft-foundry-two-boundary-model",
@@ -81,7 +117,14 @@
         "domain-boundary",
         "azure-openai",
         "responsible-ai"
-      ]
+      ],
+      "topic": "design",
+      "question": "How should I set up Microsoft Foundry for more than one team?",
+      "shortAnswer": "Use one Foundry resource for networking, security and models, with a separate project inside it for each team. Turn on project management for the resource, so the second team only needs a new project.",
+      "next": {
+        "href": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
+        "why": "The layers you build inside those boundaries."
+      }
     },
     {
       "slug": "adlc-engineering-discipline-for-ai-agents",
@@ -113,7 +156,14 @@
         "domain-boundary",
         "prompt-engineering",
         "code-review"
-      ]
+      ],
+      "topic": "design",
+      "question": "How is building an agent different from building normal software?",
+      "shortAnswer": "The logic is a prompt, the path varies from run to run, and failures look like good answers. So write down the agent’s job, tools, data, limits and hand-off rules first, then test it against a fixed set of examples after every change.",
+      "next": {
+        "href": "/blog/llm-observability",
+        "why": "What to record once the agent is live."
+      }
     },
     {
       "slug": "ai-architecture-blueprint-multi-agent-privacy-first",
@@ -145,7 +195,14 @@
         "agents",
         "observability",
         "domain-boundary"
-      ]
+      ],
+      "topic": "design",
+      "question": "How do I design a multi-agent system that is safe to put in production?",
+      "shortAnswer": "Build four layers, each with one owner and hard limits on what it may do. Put privacy and policy checks at the gateway in front of the tools, and give agents more freedom only once you can trace everything they do.",
+      "next": {
+        "href": "/blog/adlc-engineering-discipline-for-ai-agents",
+        "why": "The six stages that take a design like this into production."
+      }
     },
     {
       "slug": "what-is-a-vector-database",
@@ -172,7 +229,14 @@
         "rag",
         "llm",
         "enterprise-ai"
-      ]
+      ],
+      "topic": "context",
+      "question": "What does a vector database do, and when do I need one?",
+      "shortAnswer": "It stores text as lists of numbers and finds passages by meaning, not by matching words. You need one when people ask questions in their own words about documents that use different ones.",
+      "next": {
+        "href": "/blog/rag-vs-agentic-rag",
+        "why": "Now decide whether one search is enough, or the agent should keep looking."
+      }
     },
     {
       "slug": "rag-vs-agentic-rag",
@@ -205,7 +269,14 @@
         "ai-architecture",
         "copilot-studio",
         "knowledge-base"
-      ]
+      ],
+      "topic": "context",
+      "question": "Do I need agentic RAG, or is plain RAG enough?",
+      "shortAnswer": "Plain RAG is enough when the answer sits in your documents and the user needs an answer, not an action. Move to agentic RAG when it takes several sources, live data or a next step, and set a step and token budget first.",
+      "next": {
+        "href": "/blog/context-budget-rule",
+        "why": "How to share out the context window once retrieval works."
+      }
     },
     {
       "slug": "llm-observability",
@@ -231,7 +302,15 @@
         "observability",
         "llmops",
         "platform-engineering"
-      ]
+      ],
+      "topic": "run",
+      "question": "What should I log for an LLM app in production?",
+      "shortAnswer": "Log the full exchange, trace every call in a request, and meter tokens as they are spent. If you add only one thing today, add the finish reason and token count for each request.",
+      "next": {
+        "href": "/usecases/incident-postmortem-synthesis",
+        "title": "Incident Postmortem Synthesis Agent",
+        "why": "A design where agents gather this kind of evidence and a person signs it off."
+      }
     },
     {
       "slug": "context-budget-rule",
@@ -257,7 +336,15 @@
         "cca-f",
         "ai-architecture",
         "code-review"
-      ]
+      ],
+      "topic": "context",
+      "question": "Why does my agent give generic answers with a huge context window?",
+      "shortAnswer": "It is probably reading too many instructions and too little evidence. Keep the system prompt to 10% of the window or less, give 40 to 50% to retrieved documents, and load only the tools this turn needs.",
+      "next": {
+        "href": "/usecases/policy-qa-rag",
+        "title": "Insurance Policy Q&A Agent",
+        "why": "A design built around giving the model the right evidence."
+      }
     },
     {
       "slug": "order-bot-domain-boundary",
@@ -283,7 +370,14 @@
         "ai-architecture",
         "domain-boundary",
         "platform-engineering"
-      ]
+      ],
+      "topic": "control",
+      "question": "How do I stop my bot answering things it shouldn’t?",
+      "shortAnswer": "Check what the user wants before any tool runs, and refuse out-of-scope requests with a fixed rule on the server. A clearer system prompt alone won’t hold.",
+      "next": {
+        "href": "/blog/guardrails-are-not-constraints",
+        "why": "A short read on who should own that boundary."
+      }
     },
     {
       "slug": "github-governance-best-practices",
@@ -309,7 +403,14 @@
         "devops",
         "branch-protection",
         "platform-engineering"
-      ]
+      ],
+      "topic": "control",
+      "question": "How do I keep GitHub rules from drifting across many repositories?",
+      "shortAnswer": "Treat the settings as something you version, automate and audit. Apply branch protection to admins too, name an owner for every folder in CODEOWNERS, and run a nightly check that reports drift to people who will act on it.",
+      "next": {
+        "href": "/blog/guardrails-are-not-constraints",
+        "why": "The same idea, applied to AI decisions."
+      }
     },
     {
       "slug": "guardrails-are-not-constraints",
@@ -333,7 +434,15 @@
       "taxonomyIds": [
         "responsible-ai",
         "platform-engineering"
-      ]
+      ],
+      "topic": "control",
+      "question": "Who is responsible when an AI decision is wrong?",
+      "shortAnswer": "A named person should be, decided before launch, along with how a wrong decision gets reversed. If you can’t say who owns the fix and how it happens, you don’t have guardrails.",
+      "next": {
+        "href": "/hol-labs/build-the-ai-council-governance-gate",
+        "title": "Build the AI Council Governance Gate",
+        "why": "Build the approval step yourself."
+      }
     },
     {
       "slug": "agents-are-a-new-execution-layer",
@@ -358,7 +467,14 @@
         "architecture",
         "ai-architecture",
         "human-in-the-loop"
-      ]
+      ],
+      "topic": "design",
+      "question": "Is an agent just another feature?",
+      "shortAnswer": "No. Most software waits for a person, and an agent starts work by itself. Any approval, audit or error handling that assumes someone is watching has to be designed again.",
+      "next": {
+        "href": "/blog/adlc-engineering-discipline-for-ai-agents",
+        "why": "Six stages for designing it properly."
+      }
     },
     {
       "slug": "sqconfig",

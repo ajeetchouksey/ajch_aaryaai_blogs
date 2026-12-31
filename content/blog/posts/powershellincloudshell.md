@@ -62,9 +62,9 @@ flowchart TD
 PowerShell in Cloud Shell securely and automatically authenticates account access for the Azure PowerShell.
 
 After succesfull authentication you will see Azure as a drive  in your Shell prompt.
- {% highlight powershell %}
+```powershell
     PS Azure:/>
-{% endhighlight %}
+```
 
 ### Azure Drive
 PowerShell has a concept of namespaces. Azure drive enables easy discovery and navigation of Azure resources such as Compute, Network, Storage etc. like filesystem navigation. You can continue to use the familiar Azure PowerShell cmdlets to manage these resources. Any changes made to the Azure resources, either made directly in Azure portal or through Azure PowerShell cmdlets, are instantly reflected in the Azure drive.

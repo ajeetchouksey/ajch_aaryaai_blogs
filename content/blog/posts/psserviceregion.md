@@ -12,10 +12,10 @@ draft: false
 
 <!--more-->
 
-{% highlight powershell %}
+```powershell
 $resources = Get-AzureRmResourceProvider -ProviderNamespace Microsoft.Compute
 $resources.ResourceTypes.Where{($_.ResourceTypeName -eq 'virtualMachines')}.Locations
-{% endhighlight %}
+```
 
 ```mermaid
 graph LR

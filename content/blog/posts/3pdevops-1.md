@@ -30,8 +30,6 @@ I will try to provide some basic fundamentals, my learnings and at the end resou
 
 There is no fixed or standard definition of DevOps.
 
-![](/images/others/eleph.JPG)
-
 **Microsoft definition of DevOps**
 
 *DevOps is the union of People, Process, and Products to enable continuous delivery of **value** to our end customer.*  
@@ -43,8 +41,6 @@ Value is most important word. value can be delivered in any language and on any 
 **DevOps** is philosophy and it never recommend any specific tools/ process and products.
 
 **It’s about 3 P’s**
-
-![](https://msdnshared.blob.core.windows.net/media/2016/06/image_thumb666.png)
 
 
 * **People**: Initially, stakeholders would need to be identified, ensuring that everybody delivering value to the business are working tightly together on the common goal of adding value to the customer. People need to learn and adopt the collaboration and shared responsibility.
