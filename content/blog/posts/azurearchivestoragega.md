@@ -15,8 +15,6 @@ Every organization whether its startup or large enterprise across the industries
 <!--more-->
 
 
-![Data Growth ](/images/others/data.webp)
-
 
 Customer wants to keep this data for longer duration. This data can be used for analysis and compliance purpose. In NewIT innovation has more importance over the cost, but the same time customer need cost effective options.
 

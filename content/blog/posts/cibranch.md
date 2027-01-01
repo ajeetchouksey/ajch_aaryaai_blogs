@@ -20,6 +20,6 @@ Azure DevOps use branch filter will help you to achieve this. You can use this o
 ### Watch demo for more details
 
 
-[![CI Demo](http://img.youtube.com/vi/5SHitO5n8JY/0.jpg)](https://www.youtube.com/watch?v=5SHitO5n8JY)
+[CI demo on YouTube](https://www.youtube.com/watch?v=5SHitO5n8JY)
         
 

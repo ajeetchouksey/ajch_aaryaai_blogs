@@ -19,7 +19,6 @@ Code quality management is a topic that has seen a tremendous increase of attent
 
 <!--more-->
 
-![](https://www.sonarlint.org/vscode/index/sonarlint-for-vscode.gif)
 # SonarQube - Code Quality
 
 SonarQube helps you in
@@ -35,8 +34,6 @@ graph LR
 ```
 
 ## SonarQube Architecture
-
-![](https://docs.sonarqube.org/download/attachments/11634917/image2017-10-31%2013%3A9%3A10.png?version=1&modificationDate=1509451751000&api=v2)
 
 SonarQube has 3 main components
 

@@ -24,10 +24,6 @@ There are two ways to create variables.
 
 In this scenario, you know the key - value  (actual or by referring other variables) upfront. 
 
-<img src="../images/posts/azdo/vg1.JPG" width="500">
-
-**Fig1**: Predefined Variables
-
 * Do not forget to use **secrete** option if you have something to be considered as **Protected**.
 * Use **$(key)** option if you wanted to refer any key as value.
 * Scope of such variables stays across the executions.
@@ -52,15 +48,11 @@ You can also use the Batch or Shell scripts to generate such variables.
 
 ## Understand the scope (pipelines Variables v/s Variable Groups)
 
-<img src="../images/posts/azdo/rgscope.JPG" width="500">
-
-**Fig2**: Variable Scope
-
 ### **With-in pipeline**
 
 **Stage/ Environment v/s Release**
 
-You can define the variable scope either across the release or specific stage/ environment. Please refer to Figure 2
+You can define the variable scope either across the release or specific stage/ environment.
 
 
 ### **Across pipelines**
@@ -89,6 +81,3 @@ Cloud applications and services use cryptographic keys and secrets to help keep 
 
 In nut-shell, This is MS managed service, which provides machines to secure your key-values, certificates.
 
-<img src="../images/posts/azdo/linkkv.JPG" width="500">
-
-**Fig3:** Azure KeyVault Integration

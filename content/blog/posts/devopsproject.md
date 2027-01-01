@@ -100,6 +100,6 @@ graph TD
 
 > Watch video for more details
 
-   [![Watch video for more details](https://docs.microsoft.com/en-us/vsts/build-release/_img/index/zero-to-devops-video.png)](https://sec.ch9.ms/ch9/03b8/487fba02-4077-465a-81a8-92cb1c7803b8/190ZerotoDevOps_high.mp4)
+[From zero to DevOps (video)](https://sec.ch9.ms/ch9/03b8/487fba02-4077-465a-81a8-92cb1c7803b8/190ZerotoDevOps_high.mp4)
         
 

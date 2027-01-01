@@ -98,13 +98,13 @@ Combine the Azure Load Balancer with an availability set to get the most applica
 ## Hands on
 -   Create an availability set
 
-{% highlight powershell %}
+```powershell
 
 New-AzureRmResourceGroup -Name myResourceGroupAvailability -Location EastUS
 
-{% endhighlight %}
+```
 
-{% highlight powershell %}
+```powershell
 
 New-AzureRmAvailabilitySet `
    -Location "EastUS" `
@@ -113,11 +113,11 @@ New-AzureRmAvailabilitySet `
    -Sku aligned `
    -PlatformFaultDomainCount 2 `
    -PlatformUpdateDomainCount 2
-{% endhighlight %}
+```
 
 -   Create a VM in an availability set (2 VMs)
 
-{% highlight powershell %}
+```powershell
    $cred = Get-Credential
 
    for ($i=1; $i -le 2; $i++)
@@ -133,4 +133,4 @@ New-AzureRmAvailabilitySet `
         -AvailabilitySetName "myAvailabilitySet" `
         -Credential $cred
 }
-{% endhighlight %}
+```

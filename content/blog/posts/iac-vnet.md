@@ -24,32 +24,32 @@ Understand the CIDR notation
 
 ### PowerShell
 
-        {% highlight powershell %}
-        New-AzureRmResourceGroup -Name TestRG -Location centralus
-        {% endhighlight %}
+```powershell
+New-AzureRmResourceGroup -Name TestRG -Location centralus
+```
 
-        {% highlight powershell %}
-        New-AzureRmVirtualNetwork -ResourceGroupName TestRG -Name TestVNet `
-        -AddressPrefix 192.168.0.0/16 -Location centralus
-        {% endhighlight %}
+```powershell
+New-AzureRmVirtualNetwork -ResourceGroupName TestRG -Name TestVNet `
+-AddressPrefix 192.168.0.0/16 -Location centralus
+```
 
-        {% highlight powershell %}
-        $vnet = Get-AzureRmVirtualNetwork -ResourceGroupName TestRG -Name TestVNet
-        {% endhighlight %}
+```powershell
+$vnet = Get-AzureRmVirtualNetwork -ResourceGroupName TestRG -Name TestVNet
+```
 
-        {% highlight powershell %}
-        Add-AzureRmVirtualNetworkSubnetConfig -Name FrontEnd `
-        -VirtualNetwork $vnet -AddressPrefix 192.168.1.0/24
-        {% endhighlight %}
+```powershell
+Add-AzureRmVirtualNetworkSubnetConfig -Name FrontEnd `
+-VirtualNetwork $vnet -AddressPrefix 192.168.1.0/24
+```
 
-        {% highlight powershell %}
-        Add-AzureRmVirtualNetworkSubnetConfig -Name BackEnd `
-        -VirtualNetwork $vnet -AddressPrefix 192.168.2.0/24
-        {% endhighlight %}
+```powershell
+Add-AzureRmVirtualNetworkSubnetConfig -Name BackEnd `
+-VirtualNetwork $vnet -AddressPrefix 192.168.2.0/24
+```
 
-        {% highlight powershell %}
-        Set-AzureRmVirtualNetwork -VirtualNetwork $vnet
-        {% endhighlight %}
+```powershell
+Set-AzureRmVirtualNetwork -VirtualNetwork $vnet
+```
 
 ### ARM Template
 
