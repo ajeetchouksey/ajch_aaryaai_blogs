@@ -24,6 +24,37 @@
   ],
   "posts": [
     {
+      "slug": "migrate-classic-foundry-agents",
+      "title": "Move the Model With the Agent, or Migrate Your Foundry Agent Twice",
+      "excerpt": "Classic Foundry agents end on 31 March 2027, and many of the models behind them end two weeks later. A step-by-step guide to moving both at once, with the Python code and the checks to run first.",
+      "author": "Ajeet Chouksey",
+      "authorGitHub": "ajeetchouksey",
+      "date": "2027-01-02",
+      "updated": null,
+      "tags": [
+        "microsoft-foundry",
+        "foundry-agent-service",
+        "agent-migration",
+        "responses-api",
+        "ai-architecture"
+      ],
+      "category": "Azure",
+      "readingTime": 11,
+      "featured": false,
+      "draft": true,
+      "taxonomyIds": [
+        "azure-ai-foundry",
+        "ai-architecture"
+      ],
+      "topic": "run",
+      "question": "How do I move a classic Foundry agent before 31 March 2027?",
+      "shortAnswer": "Export your threads, pick a model that outlives April 2027 and runs your tools, then recreate the agent with create_version() and replace runs with responses. Compare both agents on real questions before a person switches the traffic.",
+      "next": {
+        "href": "/blog/microsoft-foundry-two-boundary-model",
+        "why": "Decide which project the new agent belongs in before you create it."
+      }
+    },
+    {
       "slug": "the-degradation-ladder",
       "title": "Your Retry Loop Is Not a Fallback Strategy",
       "excerpt": "Retrying a failed model call three times and then throwing a 500 isn't resilience — it's denial with extra steps. Here's the five-rung ladder that separates systems that degrade gracefully from ones that just go dark.",
